@@ -18,4 +18,4 @@ Selecting **Export animated GIF** asks for confirmation before generating and do
 
 ## Issue review automation
 
-The planned personal automation is intentionally read-only and paused until sample testing and explicit activation approval. It should read only issue titles and descriptions, return its suggestions in the automation run result, and never write to issues or access other repositories.
+The personal issue-review automation has not been created: GitHub reported that Copilot cloud agent is not enabled for this repository. When that capability is available, the approved design is to keep it read-only and paused through sample testing and explicit activation approval; read only issue titles and descriptions; return its issue number, suggested labels, and feature recommendations in the run result; and never modify issues, post comments, or access other repositories.
