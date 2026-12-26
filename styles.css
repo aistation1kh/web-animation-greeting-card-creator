@@ -1,1 +1,506 @@
 
+:root {
+  --bg: #0f172a;
+  --panel: rgba(15, 23, 42, 0.88);
+  --surface: rgba(255, 255, 255, 0.08);
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --accent: #f59e0b;
+  --border: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at top left, #1e293b 0%, transparent 50%),
+    radial-gradient(circle at bottom right, #1e1b4b 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 20px 14px 40px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 560px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Form Panel */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hero-header {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.hero-header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.9rem;
+  margin-bottom: 6px;
+}
+
+.hero-header p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+
+.label-row .field-label {
+  margin-bottom: 0;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+input[type="file"] {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.photo-upload-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Festival Grid */
+.festival-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.festival-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.festival-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.festival-pill.active {
+  border-color: var(--accent);
+  background: rgba(245, 158, 11, 0.18);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+
+.pill-emoji {
+  font-size: 1.25rem;
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.primary-btn,
+.secondary-btn,
+.whatsapp-btn,
+.ghost-btn,
+.music-btn {
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.whatsapp-btn:hover,
+.ghost-btn:hover,
+.music-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 0.95rem;
+  color: #111827;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+.secondary-btn {
+  padding: 11px 12px;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border);
+}
+
+.whatsapp-btn {
+  padding: 11px 12px;
+  font-size: 0.85rem;
+  color: #ffffff;
+  background: #16a34a;
+}
+
+.ghost-btn {
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  color: #111827;
+  background: #fde68a;
+}
+
+.text-btn {
+  border: none;
+  background: transparent;
+  color: #fbbf24;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Preview View */
+.preview-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: fadeSlideUp 0.45s ease;
+}
+
+.preview-topbar {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* STRICT 9:16 CARD */
+.festival-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 9 / 16;
+  border-radius: 26px;
+  overflow: hidden;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(160deg, #064e3b 0%, #022c22 100%);
+  color: #fef3c7;
+}
+
+/* Festival Mood Palettes */
+.festival-card[data-festival="raya"] {
+  background: radial-gradient(circle at 50% 18%, #047857 0%, #064e3b 48%, #022c22 100%);
+  color: #fef3c7;
+  --card-accent: #fbbf24;
+  --box-bg: rgba(2, 44, 34, 0.58);
+}
+
+.festival-card[data-festival="cny"] {
+  background: radial-gradient(circle at 50% 18%, #dc2626 0%, #991b1b 52%, #450a0a 100%);
+  color: #fef08a;
+  --card-accent: #facc15;
+  --box-bg: rgba(69, 10, 10, 0.56);
+}
+
+.festival-card[data-festival="deepavali"] {
+  background: radial-gradient(circle at 50% 18%, #7e22ce 0%, #4c1d95 50%, #1e1b4b 100%);
+  color: #fde68a;
+  --card-accent: #f59e0b;
+  --box-bg: rgba(30, 27, 75, 0.58);
+}
+
+.festival-card[data-festival="christmas"] {
+  background: radial-gradient(circle at 50% 18%, #166534 0%, #14532d 46%, #450a0a 100%);
+  color: #fef9c3;
+  --card-accent: #f87171;
+  --box-bg: rgba(20, 83, 45, 0.55);
+}
+
+.festival-card[data-festival="gawai"] {
+  background: radial-gradient(circle at 50% 18%, #b45309 0%, #78350f 52%, #291507 100%);
+  color: #fef3c7;
+  --card-accent: #fbbf24;
+  --box-bg: rgba(41, 21, 7, 0.58);
+}
+
+.festival-card[data-festival="merdeka"] {
+  background: radial-gradient(circle at 50% 18%, #1d4ed8 0%, #1e3a8a 48%, #7f1d1d 100%);
+  color: #f8fafc;
+  --card-accent: #facc15;
+  --box-bg: rgba(15, 23, 42, 0.58);
+}
+
+.card-border-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1.5px solid var(--card-accent);
+  border-radius: 18px;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.particle-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.85;
+  animation: floatUp linear infinite;
+}
+
+.card-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 18px 8px 10px;
+}
+
+.card-icon {
+  font-size: 3.1rem;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+.card-subtitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+.card-photo-wrap {
+  width: 132px;
+  height: 132px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 3px solid var(--card-accent);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  margin: 8px 0;
+}
+
+.card-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-message-box {
+  width: 100%;
+  background: var(--box-bg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 18px 16px;
+  backdrop-filter: blur(6px);
+}
+
+.card-to-line {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--card-accent);
+  margin-bottom: 10px;
+}
+
+.card-wish {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.58;
+  color: #ffffff;
+  margin-bottom: 12px;
+  word-wrap: break-word;
+}
+
+.card-from-line {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.card-footer {
+  padding-top: 8px;
+}
+
+.card-tagline {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-accent);
+}
+
+/* Action Bar */
+.action-bar {
+  width: 100%;
+  max-width: 390px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.action-bar .primary-btn {
+  grid-column: span 2;
+}
+
+.status-toast {
+  min-height: 1.2em;
+  font-size: 0.84rem;
+  color: #fde68a;
+  text-align: center;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110%) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-25%) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 440px) {
+  .field-row,
+  .festival-grid {
+    grid-template-columns: 1fr;
+  }
+}
